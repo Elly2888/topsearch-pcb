@@ -1,0 +1,912 @@
+<!DOCTYPE html><html lang="zh-CN" data-lvt-canonical="1"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>至卓 TOPSEARCH · PCB制造能力参数</title>
+<meta name="description" content="至卓 TOPSEARCH PCB 制造能力参数：加工层数、板厚、孔径、线宽线距、表面处理、板材与特殊工艺。">
+<!-- preamble（执行细节记录）：本轮仅放大顶栏 logo（桌面64/平板58/移动52px）并放宽顶栏。
+     自定细节：①平板顶栏高度 90px（=58+上下各16px，沿用桌面留白比例，brief 未指定）；
+     ②移动导航字距归零、链接水平 padding 归零，顶栏/导航间距用 clamp(2px,(100vw-352px)/3,16px) 随宽度收放，保证 ≥360px 单行放下；
+     ③≤359px 极窄屏兜底：顶栏允许换行、高度自适应，scroll-margin-top 加大到 132px，防横向滚动；
+     ④logo flex-shrink:0 + 导航 nowrap，防挤压变形/断行。其余一律沿用上一轮。 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="topsearch-img/hero.webp" fetchpriority="high">
+<style>
+:root {
+  --bg: #F5F1E8;
+  --card: #FFFFFF;
+  --hairline: #E7E1D5;
+  --fg: #1A1C20;
+  --fg-secondary: #6B6E75;
+  --accent: #C8321E;
+  --bg-dark: #16181D;
+  --dark-fg: #F5F1E8;
+  --dark-secondary: #9A9DA5;
+  --header-bg: rgba(245, 241, 232, 0.88);
+  --scrim-solid: rgba(22, 24, 29, 1);
+  --scrim-mid: rgba(22, 24, 29, 0.82);
+  --scrim-clear: rgba(22, 24, 29, 0);
+  --card-shadow: 0 10px 28px rgba(26, 28, 32, 0.08);
+  --font-cn: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-num: "Inter", "Roboto", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --content-max: 1400px;
+  --header-h: 96px;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card { transition: none; }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-cn);
+  font-size: 16px;
+  line-height: 1.6;
+  line-break: strict;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+.container {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+section { scroll-margin-top: calc(var(--header-h) + 16px); }
+
+/* ── 顶部品牌条 ─────────────────────────── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hairline);
+}
+.site-header .container {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand-logo { height: 64px; width: auto; flex-shrink: 0; }
+.site-nav { display: flex; align-items: center; gap: 32px; }
+.site-nav a {
+  font-size: 14px;
+  color: var(--fg-secondary);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease;
+}
+.site-nav a:hover, .site-nav a:focus-visible { color: var(--accent); }
+
+/* ── Hero ──────────────────────────────── */
+.hero {
+  position: relative;
+  background: var(--bg-dark);
+  min-height: 460px;
+  height: 65vh;
+  max-height: 760px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.hero-media {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 74%;
+  overflow: hidden;
+}
+.hero-media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--scrim-solid) 0%, var(--scrim-solid) 22%, var(--scrim-mid) 46%, var(--scrim-clear) 74%);
+}
+.hero .container { position: relative; width: 100%; }
+.hero-title {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 76px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--dark-fg);
+  text-wrap: balance;
+}
+.hero-sub {
+  margin: 18px 0 0;
+  font-family: var(--font-num);
+  font-size: clamp(15px, 1.6vw, 20px);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--dark-secondary);
+}
+.hero-tag {
+  margin: 26px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.hero-tag::before {
+  content: "";
+  width: 34px; height: 2px;
+  background: var(--accent);
+}
+
+/* ── 核心指标条 ─────────────────────────── */
+.metrics { padding: 56px 0 8px; }
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+.metric {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 26px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.metric-num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.metric-num.long { font-size: clamp(21px, 2.3vw, 32px); line-height: 1.35; }
+.metric-unit { font-size: max(11px, 0.58em); font-weight: 600; margin-left: 1px; }
+.metric-cn { margin-top: 10px; font-size: 15px; font-weight: 500; color: var(--fg); }
+.metric-en {
+  font-family: var(--font-num);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--fg-secondary);
+}
+
+/* ── 分区标题 ──────────────────────────── */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0 0 28px;
+}
+.section-title {
+  margin: 0;
+  font-size: clamp(26px, 2.6vw, 32px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.section-en {
+  font-family: var(--font-num);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--fg-secondary);
+}
+
+/* ── 制程参数：八张卡 ───────────────────── */
+.params { padding: 64px 0 8px; }
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 28px 28px 12px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card:hover { box-shadow: var(--card-shadow); transform: translateY(-2px); }
+.card-head { display: flex; align-items: baseline; gap: 16px; }
+.card-num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.card-titles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.card-cn { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
+.card-en {
+  font-family: var(--font-num);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+}
+.card-rule {
+  display: block;
+  width: 36px; height: 3px;
+  background: var(--accent);
+  margin: 14px 0 6px;
+}
+.rows { list-style: none; margin: 0; padding: 0; }
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.row:last-child { border-bottom: 0; }
+.row-name { display: flex; flex-direction: column; gap: 1px; }
+.row-cn { font-size: 15px; font-weight: 500; color: var(--fg); }
+.row-en {
+  font-family: var(--font-num);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--fg-secondary);
+}
+.row-value {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  text-align: right;
+}
+.val {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fg);
+  white-space: nowrap;
+}
+.note {
+  font-family: var(--font-num);
+  font-size: 12px;
+  color: var(--fg-secondary);
+}
+.yes {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-num);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.yes-dot { flex-shrink: 0; }
+
+/* ── 特殊工艺亮点 ───────────────────────── */
+.special { padding: 72px 0 88px; }
+.special-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: 48px;
+  align-items: center;
+}
+.special-media {
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+.special-media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.chips {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.chip {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 16px;
+  background: var(--card);
+}
+.chip-cn { font-size: 15px; font-weight: 500; color: var(--accent); }
+.chip-en {
+  font-family: var(--font-num);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--fg-secondary);
+}
+.chip.emph { background: var(--accent); }
+.chip.emph .chip-cn { color: var(--dark-fg); }
+.chip.emph .chip-en { color: var(--dark-fg); opacity: 0.75; }
+
+/* ── Footer ────────────────────────────── */
+.site-footer {
+  background: var(--bg-dark);
+  color: var(--dark-fg);
+  padding: 44px 0;
+}
+.site-footer .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  flex-wrap: wrap;
+}
+.footer-logo-plate {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 10px 16px;
+}
+.footer-logo-plate img { height: 34px; width: auto; }
+.footer-note { font-size: 13px; color: var(--dark-secondary); }
+.footer-en {
+  font-family: var(--font-num);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--dark-secondary);
+}
+
+/* ── 响应式 ────────────────────────────── */
+@media (max-width: 1280px) {
+  .metrics-grid { grid-template-columns: repeat(3, 1fr); }
+  .metric-num { font-size: clamp(32px, 4.6vw, 48px); }
+  .metric-num.long { font-size: clamp(22px, 2.8vw, 30px); }
+}
+@media (max-width: 960px) {
+  :root { --header-h: 90px; }
+  .brand-logo { height: 58px; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .special-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero-media { width: 100%; }
+  .hero-scrim {
+    background: linear-gradient(90deg, var(--scrim-solid) 0%, var(--scrim-mid) 55%, var(--scrim-clear) 100%);
+  }
+}
+@media (max-width: 640px) {
+  .container { padding-inline: 20px; }
+  :root { --header-h: 76px; }
+  .brand-logo { height: 52px; }
+  .site-header .container { gap: clamp(2px, calc((100vw - 352px) / 3), 16px); }
+  .site-nav { gap: clamp(2px, calc((100vw - 352px) / 3), 16px); }
+  .site-nav a { font-size: 13px; letter-spacing: 0; padding: 6px 0; }
+  .hero { height: 60vh; }
+  .metrics { padding-top: 36px; }
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .metric { padding: 20px 16px 18px; }
+  .metric-num { font-size: clamp(28px, 8vw, 36px); }
+  .metric-num.long { font-size: clamp(17px, 4.8vw, 22px); }
+  .metric-cn { font-size: 14px; }
+  .metric-en { font-size: 11px; }
+  .params { padding-top: 48px; }
+  .card { padding: 22px 20px 8px; }
+  .row { gap: 14px; }
+  .val { white-space: normal; }
+  .special { padding: 56px 0 64px; }
+  .site-footer .container { flex-direction: column; align-items: flex-start; gap: 18px; }
+}
+@media (max-width: 359px) {
+  .site-header .container {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--header-h);
+    padding-block: 12px;
+    row-gap: 4px;
+  }
+  section { scroll-margin-top: 132px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" data-lvt-eid="c01c08d36d">
+  <div class="container" data-lvt-eid="52faa51dd3">
+    <img class="brand-logo" src="topsearch-img/logo.webp" alt="至卓 TOPSEARCH 标识" width="840" height="282" data-lvt-eid="957a4032e0" style="width: 414.467px; height: 139.236px;" decoding="async">
+    <nav class="site-nav" aria-label="页面导航" data-lvt-eid="23559c0cbb">
+      <a href="#能力总览" data-lvt-eid="fa1115412c">能力总览</a>
+      <a href="#制程参数" data-lvt-eid="b76348146f">制程参数</a>
+      <a href="#特殊工艺" data-lvt-eid="7b5694648a">特殊工艺</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-label="PCB制造能力参数" data-lvt-eid="6fa59c8410">
+  <div class="hero-media" data-lvt-eid="9794720030">
+    <img src="topsearch-img/hero.webp" alt="PCB 微距主视觉：深炭黑底上的暖铜走线与焊盘" width="1600" height="900" data-lvt-eid="94e0ab54b3" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero-scrim" aria-hidden="true" data-lvt-eid="8cd66d217e"></div>
+  <div class="container" data-lvt-eid="c4bd693d99">
+    <h1 class="hero-title" data-lvt-eid="879c3cc968">PCB制造能力参数</h1>
+    <p class="hero-sub" data-lvt-eid="fdbeb236dd">PCB Manufacturing Capability</p>
+    <p class="hero-tag" data-lvt-eid="abc3e32168">精密制程 · 全栈能力</p>
+  </div>
+</section>
+
+<section class="metrics" id="能力总览" aria-label="核心指标" data-lvt-eid="2a6e79d102">
+  <div class="container" data-lvt-eid="715a6965dc">
+    <div class="metrics-grid" data-lvt-eid="fd361ceb7a">
+      <div class="metric" data-lvt-eid="135498b55c">
+        <div class="metric-num" data-lvt-eid="2e087e8287">≤24L</div>
+        <div class="metric-cn" data-lvt-eid="5a97c2cb9f">加工层数</div>
+        <div class="metric-en" data-lvt-eid="6dac77c1e1">Layer count(max)</div>
+      </div>
+      <div class="metric" data-lvt-eid="b86ef78f60">
+        <div class="metric-num long" data-lvt-eid="2cee7d70ba">0.3–6.5<span class="metric-unit" data-lvt-eid="b0a31dbe0e">mm</span></div>
+        <div class="metric-cn" data-lvt-eid="66c39d79ce">完成板厚</div>
+        <div class="metric-en" data-lvt-eid="28afcfc08b">Finished board thickness</div>
+      </div>
+      <div class="metric" data-lvt-eid="fe50083e37">
+        <div class="metric-num long" data-lvt-eid="88144a1da8">533×660<span class="metric-unit" data-lvt-eid="bba3a4cb80">mm</span></div>
+        <div class="metric-cn" data-lvt-eid="387ad919ca">最大生产板尺寸</div>
+        <div class="metric-en" data-lvt-eid="dd6c59a6fc">Max Production Panel Size</div>
+      </div>
+      <div class="metric" data-lvt-eid="e450a18799">
+        <div class="metric-num" data-lvt-eid="2f683af48e">40μm</div>
+        <div class="metric-cn" data-lvt-eid="e5cd9077d4">最小线宽</div>
+        <div class="metric-en" data-lvt-eid="9cdbfb7420">Min Layer Trace</div>
+      </div>
+      <div class="metric" data-lvt-eid="b94ab88f6f">
+        <div class="metric-num" data-lvt-eid="4de82ed901">45μm</div>
+        <div class="metric-cn" data-lvt-eid="d1b1d1123a">最小线距</div>
+        <div class="metric-en" data-lvt-eid="fc9df7a888">Min Layer Space</div>
+      </div>
+      <div class="metric" data-lvt-eid="339d6f2439">
+        <div class="metric-num" data-lvt-eid="70cc14e911">14:1</div>
+        <div class="metric-cn" data-lvt-eid="e912b35b06">最大机械钻孔纵横比</div>
+        <div class="metric-en" data-lvt-eid="ede6930578">Max Mechanical Drill Aspect Ratio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="params" id="制程参数" data-lvt-eid="6843be6205">
+  <div class="container" data-lvt-eid="b639b0def4">
+    <div class="section-head" data-lvt-eid="5e2609a3f1">
+      <h2 class="section-title" data-lvt-eid="58f438c415">制程参数</h2>
+    </div>
+    <div class="cards-grid" data-lvt-eid="1be23b7ff8">
+      <article class="card" data-lvt-eid="1d166b4e72">
+        <header class="card-head" data-lvt-eid="e5a8589938">
+          <span class="card-num" data-lvt-eid="bb48682d6e">01</span>
+          <div class="card-titles" data-lvt-eid="eb63f58df1">
+            <h3 class="card-cn" data-lvt-eid="afe63865fb">基本</h3>
+            <span class="card-en" data-lvt-eid="faa1883743">Basic</span>
+          </div>
+        </header>
+        <span class="card-rule" aria-hidden="true" data-lvt-eid="bf5b1a8ce9"></span>
+        <ul class="rows" data-lvt-eid="53775e1bf0">
+        <li class="row" data-lvt-eid="7680e3eae5">
+          <span class="row-name" data-lvt-eid="b0a14c5193"><span class="row-cn" data-lvt-eid="33aaf968d3">加工层数</span><span class="row-en" data-lvt-eid="928cd35588">Layer count(max)</span></span>
+          <span class="row-value" data-lvt-eid="c7750d220b"><span class="val" data-lvt-eid="f7f1b546f5">≤24L</span></span>
+        </li>
+        <li class="row" data-lvt-eid="2600fcc86d">
+          <span class="row-name" data-lvt-eid="dfceece518"><span class="row-cn" data-lvt-eid="aa9248fb24">最小完成板厚</span><span class="row-en" data-lvt-eid="b4ed5cbbde">Min finished board thickness</span></span>
+          <span class="row-value" data-lvt-eid="f57c18df5d"><span class="val" data-lvt-eid="c27b2e4e12">0.3mm</span></span>
+        </li>
+        <li class="row" data-lvt-eid="992c1c1f64">
+          <span class="row-name" data-lvt-eid="db59904fca"><span class="row-cn" data-lvt-eid="ab160d24a2">最大完成板厚</span><span class="row-en" data-lvt-eid="a140321c84">Max finished board thickness</span></span>
+          <span class="row-value" data-lvt-eid="a5a966a5d3"><span class="val" data-lvt-eid="bb5e50f080">6.5mm</span></span>
+        </li>
+        <li class="row" data-lvt-eid="d402b238a8">
+          <span class="row-name" data-lvt-eid="74f4333fdc"><span class="row-cn" data-lvt-eid="b47b09a267">最大生产板尺寸</span><span class="row-en" data-lvt-eid="8119958eb6">Max Production Panel Size</span></span>
+          <span class="row-value" data-lvt-eid="3a3445fa27"><span class="val" data-lvt-eid="aa72b9df1d">533mm x 660mm</span></span>
+        </li>
+        <li class="row" data-lvt-eid="037f1dbba9">
+          <span class="row-name" data-lvt-eid="29abaf1542"><span class="row-cn" data-lvt-eid="d40816fd05">内层最小芯板厚度</span><span class="row-en" data-lvt-eid="c8e5a9b09a">Min core thickness</span></span>
+          <span class="row-value" data-lvt-eid="57580d27bb"><span class="val" data-lvt-eid="ff76509c3e">2mil</span></span>
+        </li>
+        <li class="row" data-lvt-eid="ed75b5fc73">
+          <span class="row-name" data-lvt-eid="0501ff09ca"><span class="row-cn" data-lvt-eid="0fe73292cf">最小介质层厚度</span><span class="row-en" data-lvt-eid="3b07974bc4">Min Core Dielectric Thickness</span></span>
+          <span class="row-value" data-lvt-eid="0125bb916e"><span class="val" data-lvt-eid="b048085f02">2mil</span></span>
+        </li>
+        </ul>
+      </article>
+      <article class="card" data-lvt-eid="18c40bd2df">
+        <header class="card-head" data-lvt-eid="7ec9d21edf">
+          <span class="card-num" data-lvt-eid="e4499ee82a">02</span>
+          <div class="card-titles" data-lvt-eid="d733d23a86">
+            <h3 class="card-cn" data-lvt-eid="43ab5a4fa8">结构</h3>
+            <span class="card-en" data-lvt-eid="8d7a7f2602">Stackup</span>
+          </div>
+        </header>
+        <span class="card-rule" aria-hidden="true" data-lvt-eid="616d2e2766"></span>
+        <ul class="rows" data-lvt-eid="8dbba2ba9d">
+        <li class="row" data-lvt-eid="58a31d014b">
+          <span class="row-name" data-lvt-eid="0df2913c9d"><span class="row-cn" data-lvt-eid="1c95c84f7a">通孔板</span><span class="row-en" data-lvt-eid="43b1560d7b">Through-hole PCB</span></span>
+          <span class="row-value" data-lvt-eid="cfc9e0de28"><span class="yes" data-lvt-eid="4363612d0a"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="9443751876"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="bee5a762f3"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="27dafb0220"></path></svg><span data-lvt-eid="e3e38aef4b">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="7c88b0a73e">
+          <span class="row-name" data-lvt-eid="c348a024f4"><span class="row-cn" data-lvt-eid="27e78d4407">机械盲/埋孔板</span><span class="row-en" data-lvt-eid="3a30b2113f">Mechanical-Blind/buried via PCB</span></span>
+          <span class="row-value" data-lvt-eid="3ca06c607b"><span class="yes" data-lvt-eid="c2e1409e47"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="89995e980f"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="dc4f8036fd"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="7576158828"></path></svg><span data-lvt-eid="6cdc2db019">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="de8988b8cc">
+          <span class="row-name" data-lvt-eid="3ff0bef827"><span class="row-cn" data-lvt-eid="6aa4ee974b">HDI Plus 1</span></span>
+          <span class="row-value" data-lvt-eid="e9ef94ac61"><span class="yes" data-lvt-eid="f2242be80e"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="321de34175"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="0ce06cfcd4"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="a94c372f44"></path></svg><span data-lvt-eid="f846967b81">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="0fad83703b">
+          <span class="row-name" data-lvt-eid="3086520ce1"><span class="row-cn" data-lvt-eid="0228fa3598">HDI Plus 2 (Staggered via or Stepped via)</span></span>
+          <span class="row-value" data-lvt-eid="e8fe6918b4"><span class="yes" data-lvt-eid="249c86221a"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="2cd449d045"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="1ceff9e03a"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="402202df36"></path></svg><span data-lvt-eid="a3305b45ed">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="69f33c53eb">
+          <span class="row-name" data-lvt-eid="c0cff15d19"><span class="row-cn" data-lvt-eid="df6ecc7ba1">HDI Plus 3 (Staggered via or Stepped via)</span></span>
+          <span class="row-value" data-lvt-eid="c181213bec"><span class="yes" data-lvt-eid="64a84009a4"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="a5543ec434"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="6a2de87acd"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="7b7f816ec4"></path></svg><span data-lvt-eid="5b848064d1">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="1eb18d0806">
+          <span class="row-name" data-lvt-eid="89ddabcdff"><span class="row-cn" data-lvt-eid="c44469dc6c">Anylayer</span></span>
+          <span class="row-value" data-lvt-eid="ff931d2f5a"><span class="val" data-lvt-eid="6ad8057f3f">&gt;14L</span></span>
+        </li>
+        </ul>
+      </article>
+      <article class="card" data-lvt-eid="c6f46ecb03">
+        <header class="card-head" data-lvt-eid="087499ccfa">
+          <span class="card-num" data-lvt-eid="04e14d6e83">03</span>
+          <div class="card-titles" data-lvt-eid="f739ef8c35">
+            <h3 class="card-cn" data-lvt-eid="8aa20624b1">孔</h3>
+            <span class="card-en" data-lvt-eid="0f914cd2b7">Hole</span>
+          </div>
+        </header>
+        <span class="card-rule" aria-hidden="true" data-lvt-eid="aab441c31e"></span>
+        <ul class="rows" data-lvt-eid="92e70a0b26">
+        <li class="row" data-lvt-eid="06d310ce99">
+          <span class="row-name" data-lvt-eid="24db39d6ab"><span class="row-cn" data-lvt-eid="7c92e81f51">最小机械钻孔径</span><span class="row-en" data-lvt-eid="3969729f95">Min Drilled Hole Size-Mechanical</span></span>
+          <span class="row-value" data-lvt-eid="7f908fdf0e"><span class="val" data-lvt-eid="cf406cf1df">0.15mm</span><span class="note" data-lvt-eid="d21da9dcb1">Not recommend</span></span>
+        </li>
+        <li class="row" data-lvt-eid="b191ddd075">
+          <span class="row-name" data-lvt-eid="e77483063b"><span class="row-cn" data-lvt-eid="229a38f281">最小激光钻孔径</span><span class="row-en" data-lvt-eid="6c1cebfaf9">Min Drilled Hole Size-Laser</span></span>
+          <span class="row-value" data-lvt-eid="ff30c36488"><span class="val" data-lvt-eid="ae8f0c1343">0.075mm</span></span>
+        </li>
+        <li class="row" data-lvt-eid="f097a68240">
+          <span class="row-name" data-lvt-eid="459c8c9afd"><span class="row-cn" data-lvt-eid="a6481c769a">最大机械钻孔径</span><span class="row-en" data-lvt-eid="6bc6467cef">Max Drilled Hole Size-Mechanical</span></span>
+          <span class="row-value" data-lvt-eid="35fe0e20c7"><span class="val" data-lvt-eid="f1e8408b87">6.75mm</span></span>
+        </li>
+        <li class="row" data-lvt-eid="96e9caf3b4">
+          <span class="row-name" data-lvt-eid="92a90a0750"><span class="row-cn" data-lvt-eid="f01ec323b3">最大金属化槽</span><span class="row-en" data-lvt-eid="213a34e46a">PTH Slot Hole Size</span></span>
+          <span class="row-value" data-lvt-eid="ab64d3c941"><span class="val" data-lvt-eid="43b3882e74">0.4mm</span></span>
+        </li>
+        <li class="row" data-lvt-eid="48f426f751">
+          <span class="row-name" data-lvt-eid="44fb1c2524"><span class="row-cn" data-lvt-eid="4f76e82502">最大非金属化槽</span><span class="row-en" data-lvt-eid="97aca13b70">NPTH Slot Hole Size</span></span>
+          <span class="row-value" data-lvt-eid="46f28c6fc8"><span class="val" data-lvt-eid="6733d526ac">0.4mm</span></span>
+        </li>
+        <li class="row" data-lvt-eid="bdddf8e6e0">
+          <span class="row-name" data-lvt-eid="f4ff5da3f8"><span class="row-cn" data-lvt-eid="ced98bd8a5">孔位公差</span><span class="row-en" data-lvt-eid="722833cfbd">Drilling Hole to Hole Accuracy</span></span>
+          <span class="row-value" data-lvt-eid="a2214737d1"><span class="val" data-lvt-eid="a5ab8ab0fa">±0.05mm</span></span>
+        </li>
+        <li class="row" data-lvt-eid="5630445037">
+          <span class="row-name" data-lvt-eid="2d2ef75963"><span class="row-cn" data-lvt-eid="40b0fc768e">镀铜孔径公差</span><span class="row-en" data-lvt-eid="ec39bd2b82">PTH Tolerance</span></span>
+          <span class="row-value" data-lvt-eid="4407a04b59"><span class="val" data-lvt-eid="627a6782f6">±0.05mm</span></span>
+        </li>
+        <li class="row" data-lvt-eid="454d4c9779">
+          <span class="row-name" data-lvt-eid="50275a4cab"><span class="row-cn" data-lvt-eid="08848deb5c">非金属化孔径公差</span><span class="row-en" data-lvt-eid="2d764fdd79">NPTH Tolerance</span></span>
+          <span class="row-value" data-lvt-eid="7521192f27"><span class="val" data-lvt-eid="660140c36a">±0.0375mm</span></span>
+        </li>
+        <li class="row" data-lvt-eid="494baa203e">
+          <span class="row-name" data-lvt-eid="45e4c8d454"><span class="row-cn" data-lvt-eid="6a2a83673d">控制钻孔深度公差</span><span class="row-en" data-lvt-eid="d9ec55bd5a">Controlled Depth Drilling Tolerance</span></span>
+          <span class="row-value" data-lvt-eid="bf9082c038"><span class="val" data-lvt-eid="43c041977d">±0.1mm</span></span>
+        </li>
+        <li class="row" data-lvt-eid="a27fe7a26e">
+          <span class="row-name" data-lvt-eid="6cff954103"><span class="row-cn" data-lvt-eid="3c4ff3d18b">最大机械钻孔纵横比</span><span class="row-en" data-lvt-eid="f93f50a4ef">Max Mechanical Drill Aspect Ratio</span></span>
+          <span class="row-value" data-lvt-eid="8d0ef08c3f"><span class="val" data-lvt-eid="a036263762">14:1</span></span>
+        </li>
+        <li class="row" data-lvt-eid="555c96f21a">
+          <span class="row-name" data-lvt-eid="b2043e409d"><span class="row-cn" data-lvt-eid="3b28a8421f">最大激光钻孔纵横比</span><span class="row-en" data-lvt-eid="bc665d4c1e">Max Laser Drill Aspect Ratio</span></span>
+          <span class="row-value" data-lvt-eid="a0178b25bb"><span class="val" data-lvt-eid="aa261a23ae">1.2:1</span></span>
+        </li>
+        <li class="row" data-lvt-eid="903aff052d">
+          <span class="row-name" data-lvt-eid="da471c3030"><span class="row-cn" data-lvt-eid="1ecd3c7458">非网络孔间距</span><span class="row-en" data-lvt-eid="e721a78b7e">CAF</span></span>
+          <span class="row-value" data-lvt-eid="950a79bdfe"><span class="val" data-lvt-eid="c902f30579">0.25mm</span></span>
+        </li>
+        <li class="row" data-lvt-eid="cd483d7c95">
+          <span class="row-name" data-lvt-eid="dc1047c751"><span class="row-cn" data-lvt-eid="6d5488c9c0">内层孔到铜</span><span class="row-en" data-lvt-eid="8a5a3fa843">PTH To Copper</span></span>
+          <span class="row-value" data-lvt-eid="fd50127211"><span class="val" data-lvt-eid="0780e20fc9">6mil</span></span>
+        </li>
+        </ul>
+      </article>
+      <article class="card" data-lvt-eid="13bec09206">
+        <header class="card-head" data-lvt-eid="77be78a1e3">
+          <span class="card-num" data-lvt-eid="42b0ebee94">04</span>
+          <div class="card-titles" data-lvt-eid="467f0d90b5">
+            <h3 class="card-cn" data-lvt-eid="41264c1dad">线·阻焊·字符</h3>
+            <span class="card-en" data-lvt-eid="5ee47e9d62">Trace / Soldermask / Silkscreen</span>
+          </div>
+        </header>
+        <span class="card-rule" aria-hidden="true" data-lvt-eid="91c19afee2"></span>
+        <ul class="rows" data-lvt-eid="c908516daa">
+        <li class="row" data-lvt-eid="e644a7da1a">
+          <span class="row-name" data-lvt-eid="ad8998f7af"><span class="row-cn" data-lvt-eid="0fedb777d1">最小线宽</span><span class="row-en" data-lvt-eid="01c6589720">Min Layer Trace</span></span>
+          <span class="row-value" data-lvt-eid="a1317f7bca"><span class="val" data-lvt-eid="ff3ff60074">40um</span></span>
+        </li>
+        <li class="row" data-lvt-eid="d019a904f5">
+          <span class="row-name" data-lvt-eid="c5f3a0031d"><span class="row-cn" data-lvt-eid="3a9f453218">最小线距</span><span class="row-en" data-lvt-eid="7b1f517057">Min Layer Space</span></span>
+          <span class="row-value" data-lvt-eid="9264be8ecf"><span class="val" data-lvt-eid="2596259134">45um</span></span>
+        </li>
+        <li class="row" data-lvt-eid="ddc828e9d9">
+          <span class="row-name" data-lvt-eid="c800b5ee7b"><span class="row-cn" data-lvt-eid="a640d4e85e">线宽公差</span><span class="row-en" data-lvt-eid="4467256ace">Trace Width Tolerance</span></span>
+          <span class="row-value" data-lvt-eid="e395b3536c"><span class="val" data-lvt-eid="3d79c5ad19">±10%</span></span>
+        </li>
+        <li class="row" data-lvt-eid="5be02d4bb6">
+          <span class="row-name" data-lvt-eid="b7f5c32a02"><span class="row-cn" data-lvt-eid="7c57421372">最大内层铜厚</span><span class="row-en" data-lvt-eid="907701fbb7">Max Inner Layer Copper Thickness</span></span>
+          <span class="row-value" data-lvt-eid="57b233d635"><span class="val" data-lvt-eid="3deba77da6">6oz</span></span>
+        </li>
+        <li class="row" data-lvt-eid="83492fbe19">
+          <span class="row-name" data-lvt-eid="2c11209dd1"><span class="row-cn" data-lvt-eid="ba52cb0314">最大外层铜厚</span><span class="row-en" data-lvt-eid="fe29c554ff">Max Outer Layer Copper Thickness</span></span>
+          <span class="row-value" data-lvt-eid="2de86edfdc"><span class="val" data-lvt-eid="b18d7b9298">6oz</span></span>
+        </li>
+        <li class="row" data-lvt-eid="9a5e9a362c">
+          <span class="row-name" data-lvt-eid="d5bee3e30e"><span class="row-cn" data-lvt-eid="9526fad262">阻抗控制公差</span><span class="row-en" data-lvt-eid="e301f7c3bb">Impedance Control Tolerance</span></span>
+          <span class="row-value" data-lvt-eid="35dedd4e48"><span class="val" data-lvt-eid="6429f7a6d6">±8%</span></span>
+        </li>
+        <li class="row" data-lvt-eid="d64277efef">
+          <span class="row-name" data-lvt-eid="4efeb92ae8"><span class="row-cn" data-lvt-eid="7f15a5fd0f">层对层对准度公差</span><span class="row-en" data-lvt-eid="87b1c1690f">Layer To Layer Registration Tolerance ＜10L</span></span>
+          <span class="row-value" data-lvt-eid="a35a03318d"><span class="val" data-lvt-eid="62dfcdee80">2mil</span></span>
+        </li>
+        <li class="row" data-lvt-eid="737bbd2f7e">
+          <span class="row-name" data-lvt-eid="2ea25d752a"><span class="row-cn" data-lvt-eid="4adad814b8">层对层对准度公差</span><span class="row-en" data-lvt-eid="b8751c2842">Layer To Layer Registration Tolerance ≥10L</span></span>
+          <span class="row-value" data-lvt-eid="56476fb444"><span class="val" data-lvt-eid="9ce71c64eb">3mil</span></span>
+        </li>
+        <li class="row" data-lvt-eid="2f76f364a0">
+          <span class="row-name" data-lvt-eid="4360ffceb7"><span class="row-cn" data-lvt-eid="95f13a0c90">Pad 1 或 Via In PAD</span></span>
+          <span class="row-value" data-lvt-eid="c732c9b810"><span class="yes" data-lvt-eid="885615f825"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="392b9fcdd4"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="0fb14b8098"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="1aaf9c30bd"></path></svg><span data-lvt-eid="c352c19735">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="ec0ce845dc">
+          <span class="row-name" data-lvt-eid="52eb36cefe"><span class="row-cn" data-lvt-eid="d4ad4fd8b3">最小IC封装</span><span class="row-en" data-lvt-eid="93148a238b">Min IC Pad Size</span></span>
+          <span class="row-value" data-lvt-eid="5c1a3ea250"><span class="val" data-lvt-eid="29a764a84b">0.15mm</span></span>
+        </li>
+        <li class="row" data-lvt-eid="794ed2159c">
+          <span class="row-name" data-lvt-eid="59476ca901"><span class="row-cn" data-lvt-eid="28dd5cadcb">最小BGA垫</span><span class="row-en" data-lvt-eid="67f62ca464">Min BGA Pad Size</span></span>
+          <span class="row-value" data-lvt-eid="4d34249a61"><span class="val" data-lvt-eid="5061bec837">0.15mm</span></span>
+        </li>
+        <li class="row" data-lvt-eid="5e9140ad48">
+          <span class="row-name" data-lvt-eid="61d1ee55a3"><span class="row-cn" data-lvt-eid="9ce2aea449">绿油对位</span><span class="row-en" data-lvt-eid="be466a0251">Soldermask Registration</span></span>
+          <span class="row-value" data-lvt-eid="528b1aa2fd"><span class="val" data-lvt-eid="e811f4e39e">1.0mil</span></span>
+        </li>
+        <li class="row" data-lvt-eid="7f782305cd">
+          <span class="row-name" data-lvt-eid="8684c20272"><span class="row-cn" data-lvt-eid="fadd335a81">最小绿油桥</span><span class="row-en" data-lvt-eid="698af960a9">Min Solder Dam</span></span>
+          <span class="row-value" data-lvt-eid="cde02d54b4"><span class="val" data-lvt-eid="c7f98bb87a">2.5mil</span></span>
+        </li>
+        <li class="row" data-lvt-eid="51ab8b1503">
+          <span class="row-name" data-lvt-eid="3d44720649"><span class="row-cn" data-lvt-eid="2f7944964f">阻焊对位</span><span class="row-en" data-lvt-eid="16104904d1">S/M Registration</span></span>
+          <span class="row-value" data-lvt-eid="076c3fb64e"><span class="val" data-lvt-eid="63c6930da7">1.0mil</span></span>
+        </li>
+        <li class="row" data-lvt-eid="f769a0c320">
+          <span class="row-name" data-lvt-eid="aed895a128"><span class="row-cn" data-lvt-eid="9b0c378488">最小文字宽</span><span class="row-en" data-lvt-eid="dc53a87532">Min Legend Width</span></span>
+          <span class="row-value" data-lvt-eid="7e824c67a4"><span class="val" data-lvt-eid="48366fca3c">2mil</span></span>
+        </li>
+        <li class="row" data-lvt-eid="3f608385b7">
+          <span class="row-name" data-lvt-eid="9f961669fd"><span class="row-cn" data-lvt-eid="cb08de821a">最小文字距</span><span class="row-en" data-lvt-eid="4d15d8bbf4">Min Legend Space</span></span>
+          <span class="row-value" data-lvt-eid="4b6632a2a2"><span class="val" data-lvt-eid="9164b82405">2mil</span></span>
+        </li>
+        <li class="row" data-lvt-eid="b078d0e2bb">
+          <span class="row-name" data-lvt-eid="7a6a65eef0"><span class="row-cn" data-lvt-eid="712fced149">最小文字高/宽</span><span class="row-en" data-lvt-eid="daa61ad62e">Min Legend Height/Width</span></span>
+          <span class="row-value" data-lvt-eid="a3a3937b19"><span class="val" data-lvt-eid="898f1b07b8">0.5mmX0.4mm</span></span>
+        </li>
+        </ul>
+      </article>
+      <article class="card" data-lvt-eid="30e58309a3">
+        <header class="card-head" data-lvt-eid="9cf23996f5">
+          <span class="card-num" data-lvt-eid="e1e48acfb0">05</span>
+          <div class="card-titles" data-lvt-eid="ee7338c340">
+            <h3 class="card-cn" data-lvt-eid="e78c86ffa4">机械加工</h3>
+            <span class="card-en" data-lvt-eid="7b3d0c3efc">Mechanical</span>
+          </div>
+        </header>
+        <span class="card-rule" aria-hidden="true" data-lvt-eid="cb64cb9020"></span>
+        <ul class="rows" data-lvt-eid="5c9f64fb2b">
+        <li class="row" data-lvt-eid="2b5c479347">
+          <span class="row-name" data-lvt-eid="0304fde13e"><span class="row-cn" data-lvt-eid="50369c98c1">CNC成型公差</span><span class="row-en" data-lvt-eid="954fb61820">Routing Outline Tolerance</span></span>
+          <span class="row-value" data-lvt-eid="5e76b8e54e"><span class="val" data-lvt-eid="b9eacab50c">±3mil</span></span>
+        </li>
+        <li class="row" data-lvt-eid="cf86d986a0">
+          <span class="row-name" data-lvt-eid="e6804ee12e"><span class="row-cn" data-lvt-eid="8b158cc1e5">模冲公差</span><span class="row-en" data-lvt-eid="67503dc1b7">Punch Outline Tolerance</span></span>
+          <span class="row-value" data-lvt-eid="f0e3226997"><span class="val" data-lvt-eid="0769b8a3df">±3mil</span></span>
+        </li>
+        <li class="row" data-lvt-eid="96baf6335f">
+          <span class="row-name" data-lvt-eid="4544e023e7"><span class="row-cn" data-lvt-eid="bc76986a3f">V-CUT位置公差</span><span class="row-en" data-lvt-eid="4a07359ef2">V-Cut location Tolerance</span></span>
+          <span class="row-value" data-lvt-eid="a455cad641"><span class="val" data-lvt-eid="0e9065000c">±3mil</span></span>
+        </li>
+        <li class="row" data-lvt-eid="e6681cc36d">
+          <span class="row-name" data-lvt-eid="791a4c8647"><span class="row-cn" data-lvt-eid="d72a68bd50">V-CUT残留厚度公差</span><span class="row-en" data-lvt-eid="772d636cc8">V-Cut Residual Tolerance</span></span>
+          <span class="row-value" data-lvt-eid="21d8b078fd"><span class="val" data-lvt-eid="441fc66528">±3mil</span></span>
+        </li>
+        <li class="row" data-lvt-eid="62cc705c16">
+          <span class="row-name" data-lvt-eid="7036071b09"><span class="row-cn" data-lvt-eid="903cc7be24">金手指斜面角度公差</span><span class="row-en" data-lvt-eid="9d3a926734">Angle &amp; Residual of Beveling of G/F</span></span>
+          <span class="row-value" data-lvt-eid="1480f8ae4b"><span class="val" data-lvt-eid="49a68af927">(15°-45°) ±3°</span></span>
+        </li>
+        <li class="row" data-lvt-eid="f0b00f6902">
+          <span class="row-name" data-lvt-eid="c10b165bcc"><span class="row-cn" data-lvt-eid="ab00feeb59">金手指斜面深度及公差</span><span class="row-en" data-lvt-eid="d01577d0fc">Depth &amp; Tolerance of Beveling of G/F</span></span>
+          <span class="row-value" data-lvt-eid="14eddc3e1b"><span class="val" data-lvt-eid="fc9da14493">±5mil</span></span>
+        </li>
+        </ul>
+      </article>
+      <article class="card" data-lvt-eid="c9d398c240">
+        <header class="card-head" data-lvt-eid="f6f37ec79b">
+          <span class="card-num" data-lvt-eid="372eb2615b">06</span>
+          <div class="card-titles" data-lvt-eid="d9ce0e74cb">
+            <h3 class="card-cn" data-lvt-eid="7258592efb">表面处理</h3>
+            <span class="card-en" data-lvt-eid="02d4d077c3">Surface Finishing</span>
+          </div>
+        </header>
+        <span class="card-rule" aria-hidden="true" data-lvt-eid="37426e883c"></span>
+        <ul class="rows" data-lvt-eid="796538da1c">
+        <li class="row" data-lvt-eid="4dd46059dd">
+          <span class="row-name" data-lvt-eid="c459d2328c"><span class="row-cn" data-lvt-eid="9679a29e95">沉锡</span><span class="row-en" data-lvt-eid="9b2d225466">Immersion Tin</span></span>
+          <span class="row-value" data-lvt-eid="142948de64"><span class="yes" data-lvt-eid="b06bc1d04e"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="8c7da00aeb"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="e57886d86b"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="e42ddf8327"></path></svg><span data-lvt-eid="fbffc26f6d">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="52ed05cbab">
+          <span class="row-name" data-lvt-eid="055b5140a4"><span class="row-cn" data-lvt-eid="f659415a36">沉银</span><span class="row-en" data-lvt-eid="dff486b1a7">Immersion Silver</span></span>
+          <span class="row-value" data-lvt-eid="ac4f44835f"><span class="yes" data-lvt-eid="12692e6b99"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="dd7b8cbc4b"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="31e8e33468"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="2db0e97668"></path></svg><span data-lvt-eid="5d4ba6a38a">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="3cff66c825">
+          <span class="row-name" data-lvt-eid="4c783db5d0"><span class="row-cn" data-lvt-eid="047d8d6234">沉金</span><span class="row-en" data-lvt-eid="6d6f22cd44">Immersion Gold</span></span>
+          <span class="row-value" data-lvt-eid="81665f8e23"><span class="yes" data-lvt-eid="f12eff44ed"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="aba55e28a2"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="0f1a60db9b"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="f013f057a7"></path></svg><span data-lvt-eid="eb9726dfde">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="dd20eae9d0">
+          <span class="row-name" data-lvt-eid="7c99b25e5d"><span class="row-cn" data-lvt-eid="a7c6904ee0">沉金+OSP</span><span class="row-en" data-lvt-eid="6ef7f9b790">Immersion Gold + OSP</span></span>
+          <span class="row-value" data-lvt-eid="bc9777ea6a"><span class="yes" data-lvt-eid="0910081368"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="0544e55301"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="1c6cf7ad48"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="ae9c193667"></path></svg><span data-lvt-eid="a27a81b4ca">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="46ea83992e">
+          <span class="row-name" data-lvt-eid="dd6ca6850a"><span class="row-cn" data-lvt-eid="46e899aae7">喷锡</span><span class="row-en" data-lvt-eid="2ebf85973a">HASL(无铅)</span></span>
+          <span class="row-value" data-lvt-eid="52ac1826e9"><span class="yes" data-lvt-eid="08b1a3266d"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="32f6596b86"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="232da44295"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="87407256e4"></path></svg><span data-lvt-eid="00a244fb5f">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="260f81b9bf">
+          <span class="row-name" data-lvt-eid="04279fcdea"><span class="row-cn" data-lvt-eid="0b09bcac2a">OSP(Prefix/Entek)</span></span>
+          <span class="row-value" data-lvt-eid="19a83fbefa"><span class="yes" data-lvt-eid="e47ece1664"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="581645f2aa"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="25c678888d"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="0cb0e386b3"></path></svg><span data-lvt-eid="72e55ccf87">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="11a09c15a1">
+          <span class="row-name" data-lvt-eid="1802e3969b"><span class="row-cn" data-lvt-eid="585d7bba0c">电镀硬金</span><span class="row-en" data-lvt-eid="ac576fbbc4">Electrolytic Hard Gold</span></span>
+          <span class="row-value" data-lvt-eid="17d22f9921"><span class="yes" data-lvt-eid="bb1d537c83"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="295ffe324f"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="2c6a12c9c6"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="fe0922c78d"></path></svg><span data-lvt-eid="92195a2383">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="6c9350aebe">
+          <span class="row-name" data-lvt-eid="51b75418cf"><span class="row-cn" data-lvt-eid="817b219c9e">镀金+喷锡</span><span class="row-en" data-lvt-eid="024b30a2e3">GP+HASL</span></span>
+          <span class="row-value" data-lvt-eid="e3f7a5b79d"><span class="yes" data-lvt-eid="5605dc1cbe"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="b9a3e552e2"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="1470830e8f"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="003b05b310"></path></svg><span data-lvt-eid="e7eb7e9e80">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="c7bfc7ed57">
+          <span class="row-name" data-lvt-eid="b1ad1f596a"><span class="row-cn" data-lvt-eid="5212061c22">镀金+沉银</span><span class="row-en" data-lvt-eid="1f9c52b027">GP+IMS</span></span>
+          <span class="row-value" data-lvt-eid="07c657560f"><span class="yes" data-lvt-eid="e5663b1eda"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="84dc573707"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="1748b6802d"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="2d2f40eaca"></path></svg><span data-lvt-eid="abea9fb316">Yes</span></span></span>
+        </li>
+        </ul>
+      </article>
+      <article class="card" data-lvt-eid="22fbde72aa">
+        <header class="card-head" data-lvt-eid="630accad84">
+          <span class="card-num" data-lvt-eid="6d1adf21cf">07</span>
+          <div class="card-titles" data-lvt-eid="00f47f8c47">
+            <h3 class="card-cn" data-lvt-eid="5363ef595e">板材</h3>
+            <span class="card-en" data-lvt-eid="21ef1b1f6f">Material</span>
+          </div>
+        </header>
+        <span class="card-rule" aria-hidden="true" data-lvt-eid="9da679d5ec"></span>
+        <ul class="rows" data-lvt-eid="a24690777b">
+        <li class="row" data-lvt-eid="b87cacb82f">
+          <span class="row-name" data-lvt-eid="027c627182"><span class="row-cn" data-lvt-eid="191c3be7ae">普通Tg/中Tg/高Tg</span><span class="row-en" data-lvt-eid="b2624d8aae">Normal/Middle/High Tg</span></span>
+          <span class="row-value" data-lvt-eid="452e9d97d6"><span class="yes" data-lvt-eid="858c41709e"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="7331aab690"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="23685bf8ba"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="e70197966f"></path></svg><span data-lvt-eid="d0a724ea9e">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="2f8546d6ba">
+          <span class="row-name" data-lvt-eid="fe3cd3bc18"><span class="row-cn" data-lvt-eid="663b796edb">无铅无卤</span><span class="row-en" data-lvt-eid="edaedc14e9">Lead Free/Halogen Free</span></span>
+          <span class="row-value" data-lvt-eid="f03ce5080e"><span class="yes" data-lvt-eid="51df891b4a"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="ad554457da"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="8e9fe80f61"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="5fb07229a9"></path></svg><span data-lvt-eid="74ac2fc498">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="67ed5b61f1">
+          <span class="row-name" data-lvt-eid="567aae8681"><span class="row-cn" data-lvt-eid="55afd5ee43">低Dk板材</span><span class="row-en" data-lvt-eid="c372fc4533">Low Dk Laminate</span></span>
+          <span class="row-value" data-lvt-eid="9b2714b9fd"><span class="yes" data-lvt-eid="30ae048e52"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="6fc03f69cf"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="5f3d7fa7a8"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="4df4a8f5fd"></path></svg><span data-lvt-eid="6533320817">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="046ed6f593">
+          <span class="row-name" data-lvt-eid="d7c10c62a9"><span class="row-cn" data-lvt-eid="46ea85c12b">低损耗板材</span><span class="row-en" data-lvt-eid="f40a8367af">Low Loss Laminate</span></span>
+          <span class="row-value" data-lvt-eid="f91161f394"><span class="yes" data-lvt-eid="abd07db0f2"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="1418058e2e"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="ba1efddfb6"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="43a051d3fa"></path></svg><span data-lvt-eid="9a4c090716">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="268a771cd5">
+          <span class="row-name" data-lvt-eid="66d8c3c6a0"><span class="row-cn" data-lvt-eid="b55858ec39">高频板材</span><span class="row-en" data-lvt-eid="fd2875f979">High Frequency Laminate</span></span>
+          <span class="row-value" data-lvt-eid="9fed510431"><span class="yes" data-lvt-eid="86abe9ced4"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="a37cc19330"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="a3ce63d3d1"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="61854d7de8"></path></svg><span data-lvt-eid="efec02570b">Yes</span></span></span>
+        </li>
+        </ul>
+      </article>
+      <article class="card" data-lvt-eid="fb47af9024">
+        <header class="card-head" data-lvt-eid="de47373723">
+          <span class="card-num" data-lvt-eid="219e2fd54c">08</span>
+          <div class="card-titles" data-lvt-eid="e769de198c">
+            <h3 class="card-cn" data-lvt-eid="589401f5f5">特殊工艺</h3>
+            <span class="card-en" data-lvt-eid="1e189ffd55">Special Design Process</span>
+          </div>
+        </header>
+        <span class="card-rule" aria-hidden="true" data-lvt-eid="be36e2fec0"></span>
+        <ul class="rows" data-lvt-eid="50a902aca6">
+        <li class="row" data-lvt-eid="bff26aee66">
+          <span class="row-name" data-lvt-eid="be5b50ee88"><span class="row-cn" data-lvt-eid="f8d81df77c">板边金属包边</span><span class="row-en" data-lvt-eid="41d6ad2050">Board edge Plated</span></span>
+          <span class="row-value" data-lvt-eid="6e12fd1fb1"><span class="yes" data-lvt-eid="7ac21940fd"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="d398eb23f6"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="2e70c9ce34"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="846ce84f1d"></path></svg><span data-lvt-eid="e75a2824d9">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="bae4931b5a">
+          <span class="row-name" data-lvt-eid="36ff3ea349"><span class="row-cn" data-lvt-eid="aef4d07d0d">半孔</span><span class="row-en" data-lvt-eid="b466819d8a">Semi-Plated Hole</span></span>
+          <span class="row-value" data-lvt-eid="8a1b7ccce3"><span class="yes" data-lvt-eid="10f3f6355a"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="2624fcbbda"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="c1edf8deda"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="bb53826a7a"></path></svg><span data-lvt-eid="7330bc81ba">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="bc0b59bf0f">
+          <span class="row-name" data-lvt-eid="db79c3cb58"><span class="row-cn" data-lvt-eid="a69ee989ad">台阶孔</span><span class="row-en" data-lvt-eid="c170d929a7">Stepped Hole</span></span>
+          <span class="row-value" data-lvt-eid="f2d6836401"><span class="yes" data-lvt-eid="138e56d6e7"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="31e0f5e27a"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="79c3bc8d28"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="9fb750cc43"></path></svg><span data-lvt-eid="45309e76b7">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="8909a089ea">
+          <span class="row-name" data-lvt-eid="038129c90c"><span class="row-cn" data-lvt-eid="fe59ce5f96">盘中孔</span><span class="row-en" data-lvt-eid="ce0f891065">Via In Pad</span></span>
+          <span class="row-value" data-lvt-eid="544b28110b"><span class="yes" data-lvt-eid="b82aafecdc"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="e80d643ad4"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="fd9200e23e"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="71907e9d40"></path></svg><span data-lvt-eid="aaab2075e6">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="f5062f80d5">
+          <span class="row-name" data-lvt-eid="14b737b636"><span class="row-cn" data-lvt-eid="a5a73b6e15">背钻孔</span><span class="row-en" data-lvt-eid="eed376ac8a">Back Drill Hole</span></span>
+          <span class="row-value" data-lvt-eid="7969fa5d3b"><span class="yes" data-lvt-eid="dd6e88c89e"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="c8a022aab0"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="11de536862"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="cd4ce2ad69"></path></svg><span data-lvt-eid="31413cc253">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="524df49fef">
+          <span class="row-name" data-lvt-eid="2cc1f8d2eb"><span class="row-cn" data-lvt-eid="9f731ed07a">沉头孔</span><span class="row-en" data-lvt-eid="d009d09cf8">Countersink Hole</span></span>
+          <span class="row-value" data-lvt-eid="54594fe69c"><span class="yes" data-lvt-eid="6981bbcd5e"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="d5a0a95663"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="89a0787b70"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="ae32fd65af"></path></svg><span data-lvt-eid="c345288a89">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="05af1264a4">
+          <span class="row-name" data-lvt-eid="fd5d8f616b"><span class="row-cn" data-lvt-eid="1097302c65">蓝油工艺</span><span class="row-en" data-lvt-eid="653ca4c809">Blue Solder Mask</span></span>
+          <span class="row-value" data-lvt-eid="0590cf6982"><span class="yes" data-lvt-eid="427d63d70b"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="2922c62ce9"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="f7967c32f3"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="66d6440543"></path></svg><span data-lvt-eid="25c905d15e">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="97439a73d0">
+          <span class="row-name" data-lvt-eid="b2c28f94a0"><span class="row-cn" data-lvt-eid="083db2792f">散热工艺</span><span class="row-en" data-lvt-eid="6f878c3bc2">Thermal Paste</span></span>
+          <span class="row-value" data-lvt-eid="069e855951"><span class="yes" data-lvt-eid="2d01c09855"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="e080c8c2b4"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="fc27ef9a7b"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="f254cb6931"></path></svg><span data-lvt-eid="7c647fa86b">Yes</span></span></span>
+        </li>
+        <li class="row" data-lvt-eid="0b06a3b5ab">
+          <span class="row-name" data-lvt-eid="c2da0824f3"><span class="row-cn" data-lvt-eid="c8db749b23">金手指蚀刻引线/金手指分段</span><span class="row-en" data-lvt-eid="5ed53e0798">Gold Finger etching leads / Segmented Gold</span></span>
+          <span class="row-value" data-lvt-eid="8869ec0793"><span class="yes" data-lvt-eid="0e2adde8fc"><svg class="yes-dot" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-lvt-eid="e14771dbbb"><circle cx="8" cy="8" r="8" fill="var(--accent)" data-lvt-eid="d0160b5dea"></circle><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lvt-eid="e371d8df79"></path></svg><span data-lvt-eid="d736c161d7">Yes</span></span></span>
+        </li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="special" id="特殊工艺" data-lvt-eid="48d6558a37">
+  <div class="container" data-lvt-eid="811b91c4fb">
+    <div class="section-head" data-lvt-eid="a932d54db9">
+      <h2 class="section-title" data-lvt-eid="df927c9372">特殊工艺</h2>
+      <span class="section-en" data-lvt-eid="9ed2140434">Special Design Process</span>
+    </div>
+    <div class="special-grid" data-lvt-eid="b315825e3c">
+      <div class="special-media" data-lvt-eid="51477a892c">
+        <img src="topsearch-img/special.webp" alt="多层板截面微距：盲埋孔与盘中孔结构" width="1400" height="1050" data-lvt-eid="88c2d72d68" loading="lazy" decoding="async">
+      </div>
+      <ul class="chips" data-lvt-eid="99d08504df">
+          <li class="chip" data-lvt-eid="7fd44e7d4e"><span class="chip-cn" data-lvt-eid="d9c9b613b6">板边金属包边</span><span class="chip-en" data-lvt-eid="31b5a4f1de">Board edge Plated</span></li>
+          <li class="chip emph" data-lvt-eid="9f4a299ea2"><span class="chip-cn" data-lvt-eid="82cda29a49">半孔</span><span class="chip-en" data-lvt-eid="63c2da5c12">Semi-Plated Hole</span></li>
+          <li class="chip" data-lvt-eid="5028f559d9"><span class="chip-cn" data-lvt-eid="484d48cbf4">台阶孔</span><span class="chip-en" data-lvt-eid="a925965432">Stepped Hole</span></li>
+          <li class="chip emph" data-lvt-eid="647128dda8"><span class="chip-cn" data-lvt-eid="8ec2eb0b9e">盘中孔</span><span class="chip-en" data-lvt-eid="c5c1025f94">Via In Pad</span></li>
+          <li class="chip emph" data-lvt-eid="d37cd5fc3d"><span class="chip-cn" data-lvt-eid="a89679cae5">背钻孔</span><span class="chip-en" data-lvt-eid="4e4f315b18">Back Drill Hole</span></li>
+          <li class="chip" data-lvt-eid="42279436cd"><span class="chip-cn" data-lvt-eid="f579b4762f">沉头孔</span><span class="chip-en" data-lvt-eid="4d6ae9faaa">Countersink Hole</span></li>
+          <li class="chip" data-lvt-eid="16d05947b7"><span class="chip-cn" data-lvt-eid="7e4e33b889">蓝油工艺</span><span class="chip-en" data-lvt-eid="ed338cfd03">Blue Solder Mask</span></li>
+          <li class="chip" data-lvt-eid="e0fe197bbd"><span class="chip-cn" data-lvt-eid="5c726c347f">散热工艺</span><span class="chip-en" data-lvt-eid="6ea309123e">Thermal Paste</span></li>
+          <li class="chip" data-lvt-eid="1c8ee1a333"><span class="chip-cn" data-lvt-eid="3e74957ffd">金手指蚀刻引线/金手指分段</span><span class="chip-en" data-lvt-eid="ced8a66303">Gold Finger etching leads / Segmented Gold</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" data-lvt-eid="847eb0c2f0">
+  <div class="container" data-lvt-eid="f50c4c4546">
+    <div class="footer-logo-plate" data-lvt-eid="42c27afb32">
+      <img src="topsearch-img/logo.webp" alt="至卓 TOPSEARCH 标识" width="840" height="282" data-lvt-eid="501e2f2767" loading="lazy" decoding="async">
+    </div>
+    <p class="footer-note" data-lvt-eid="23d78e261e">制程能力参数以最新工程确认为准</p>
+    <p class="footer-en" data-lvt-eid="6d115e8102">TOPSEARCH · PCB MANUFACTURING CAPABILITY</p>
+  </div>
+</footer>
+
+
+
+</body></html>
